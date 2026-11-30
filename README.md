@@ -3,9 +3,31 @@
 A fully local cashier app. No server, no API, no monthly cost to run.
 All data lives in SQLite on the device. UI text is Indonesian.
 
-Needs Flutter 3.38 or newer (Dart 3.10). Tested on Flutter 3.38.0.
+**Latest release: [v1.0.0](../../releases/tag/v1.0.0)** — first public release.
+See all versions on the [Releases page](../../releases).
 
-## Run
+## Download
+
+Ready-to-install builds are attached to each release under **Assets**.
+
+| Platform | File | How to install |
+|---|---|---|
+| Android 7.0+ | `app-release.apk` | Open the file on the phone. Allow "Install unknown apps" for your browser or file manager when asked. |
+| Windows 10/11 | `kasir_lokal-windows.zip` | Extract the zip and run `kasir_lokal.exe`. Keep the other files in the same folder. |
+| iOS, macOS, Linux | — | Build from source (see below). |
+
+On first launch the app asks for your shop name, owner name and owner PIN.
+All data stays on the device, so make a backup from **Setelan** regularly.
+
+> **Updating:** install the new version over the old one. Your data is kept.
+> v1.0.0 is signed with a development key. If a later version switches to a
+> release key (for example, for the Play Store), you may need to make a backup,
+> uninstall, install the new version, then restore.
+
+## Build from source
+
+Needs Flutter 3.38 or newer (Dart 3.10). Tested on Flutter 3.38.0.
+The Android build uses AGP 8.13.1, Kotlin 2.3.21, Gradle 8.14 and Java 17.
 
 ```bash
 flutter pub get
@@ -14,6 +36,13 @@ flutter test           # 23 tests: data logic, cloud sync, layouts at 5 screen s
 ```
 
 Web is not supported (SQLite is local-file based).
+
+Release builds:
+
+```bash
+flutter build apk --release       # build/app/outputs/flutter-apk/app-release.apk
+flutter build windows --release   # build/windows/x64/runner/Release/
+```
 
 ## Features
 
@@ -115,3 +144,17 @@ test/
   sales, but stock is still kept per device.
 - Product photos and barcode scanning.
 - Discounts and tax.
+
+## Changelog
+
+### v1.0.0 — first release
+- Kasir with Tunai, QRIS and Kasbon payments, and shareable text receipts
+- Stok with low-stock filter and a per-product "track stock" switch
+- Kasbon balances, partial payments and history
+- Laporan with omzet, gross profit, top products, per-method totals and CSV export
+- PIN login with Pemilik and Kasir roles
+- Backup and restore to a JSON file
+- Responsive layout for phone, tablet and desktop
+- Optional Firebase cloud sync for multi-outlet reports (off until configured)
+
+Full notes: [v1.0.0 release](../../releases/tag/v1.0.0).
