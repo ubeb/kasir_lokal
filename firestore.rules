@@ -1,10 +1,17 @@
 rules_version = '2';
 
-// Each owner account can only read and write its own business tree:
-//   businesses/{ownerUid}/outlets, products, transactions, stock_moves, kasbon_entries
-// Nothing else in the database is reachable from the app.
+// Shared Firebase project: digital-wardrobe-9e8c9.
+// These are the FULL rules for the project, so they keep the Digital
+// Wardrobe block too. Publishing only the KasirLokal block would lock
+// Digital Wardrobe out of its data.
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Digital Wardrobe
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    // KasirLokal: each owner account can only reach its own business tree
+    //   businesses/{ownerUid}/outlets, products, transactions, stock_moves, kasbon_entries
     match /businesses/{uid}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
