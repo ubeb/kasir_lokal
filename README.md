@@ -3,8 +3,9 @@
 A fully local cashier app. No server, no API, no monthly cost to run.
 All data lives in SQLite on the device. UI text is Indonesian.
 
-**Latest release: [v1.0.0](../../releases/tag/v1.0.0)** — first public release.
-See all versions on the [Releases page](../../releases).
+**Latest release: [v1.1.0](../../releases/tag/v1.1.0)** — cloud sync works on Android.
+v1.1.0 is source only. The newest ready-made APK and Windows builds are in
+[v1.0.0](../../releases/tag/v1.0.0). See all versions on the [Releases page](../../releases).
 
 ## Download
 
@@ -83,8 +84,9 @@ flutter build windows --release   # build/windows/x64/runner/Release/
 - The owner sees combined reports for all outlets: Laporan, then
   "Semua outlet".
 - The app stays offline-first.
-- Setup steps are in **CLOUD_SETUP.md**. Until you run
-  `flutterfire configure`, the app runs without the cloud.
+- Configured for **Android** (Firebase project `digital-wardrobe-9e8c9`).
+  Windows, iOS and macOS run without the cloud until they are registered.
+  Setup notes are in **CLOUD_SETUP.md**.
 - Code: `lib/sync/`. Tests with a fake cloud: `test/sync_test.dart`.
 
 ## Responsive layout
@@ -126,7 +128,7 @@ lib/
   data/repo.dart         all queries: sale, void, stock, kasbon, report, backup
   data/models.dart
   sync/                  cloud store (Firestore), push/pull engine, CloudSync state
-  firebase_options.dart  placeholder until `flutterfire configure`
+  firebase_options.dart  Firebase settings (Android only for now)
   state/app_state.dart   session, cart, refresh (ChangeNotifier + provider)
   ui/                    screens; ui/kasir/ = grid, cart, payment, receipt
 test/
@@ -146,6 +148,17 @@ test/
 - Discounts and tax.
 
 ## Changelog
+
+### v1.1.0 — cloud sync on Android
+- Firebase cloud sync is set up for Android. Connect an owner account in
+  Setelan → Sinkron cloud. Sales, stock moves and kasbon upload in the
+  background, and the owner sees combined reports for all outlets
+- Added the internet permission for Android release builds
+- `firestore.rules` now holds the full rules for the shared Firebase project
+- Windows, iOS and macOS stay offline-only for now
+- Source-only release: no new APK or Windows build
+
+Full notes: [v1.1.0 release](../../releases/tag/v1.1.0).
 
 ### v1.0.0 — first release
 - Kasir with Tunai, QRIS and Kasbon payments, and shareable text receipts

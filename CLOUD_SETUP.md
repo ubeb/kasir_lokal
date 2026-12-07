@@ -2,24 +2,30 @@
 
 Project: **digital-wardrobe-9e8c9** (number 235077277901)
 
-Cloud sync is optional. Without these steps the app works normally,
-fully offline. The "Sinkron cloud" card in Setelan says Firebase isn't
-set up yet.
+Status (v1.1.0): **set up for Android.** The Android app
+`id.aitron.kasir_lokal` is registered in the project and
+`lib/firebase_options.dart` holds its settings. On Windows, iOS and macOS
+the app works normally, fully offline, and the "Sinkron cloud" card in
+Setelan says Firebase isn't set up yet. Linux has no Firebase SDK, so it
+stays backup-file only.
 
-Supported platforms: Android, iOS, macOS, Windows.
-Linux has no Firebase SDK, so it stays backup-file only.
+## 1. Firebase Console (already done)
 
-## 1. Firebase Console (browser)
+- **Authentication**: Email/Password sign-in is on.
+- **Firestore**: uses the project's existing `(default)` database, which
+  Digital Wardrobe also uses. Its location is **nam5 (United States)**,
+  not Jakarta. The location can't be changed. Sync runs in the
+  background, so the extra distance doesn't slow down the cashier.
+- **Rules**: `firestore.rules` holds the **full** rules for the whole
+  project: the Digital Wardrobe block (`/users/...`) and the KasirLokal
+  block (`/businesses/...`). Always publish the whole file. Publishing
+  only the KasirLokal block would lock Digital Wardrobe out of its data.
 
-1. **Authentication**: click Get started, open Sign-in method, then turn on
-   **Email/Password**.
-2. **Firestore Database**: click Create database.
-   - Location: `asia-southeast2 (Jakarta)`. You can't change it later.
-   - Start in **production mode**.
-3. In Firestore, open the **Rules** tab, paste the contents of
-   `firestore.rules` and click **Publish**.
+## 2. Adding another platform (Windows, iOS, macOS)
 
-## 2. Connect the app (your PC, in the project folder)
+Register the app in Firebase Console, Project settings, Add app, and add
+its options to `lib/firebase_options.dart`. Or run this on your PC, in the
+kasir_lokal folder:
 
 ```powershell
 # one time
@@ -28,15 +34,12 @@ firebase login
 dart pub global activate flutterfire_cli
 # if "flutterfire" is not found, add %LOCALAPPDATA%\Pub\Cache\bin to PATH
 
-# in the kasir_lokal folder
-flutterfire configure --project=digital-wardrobe-9e8c9 --platforms=android,ios,macos,windows
+flutterfire configure --project=digital-wardrobe-9e8c9 --platforms=android,windows
 ```
 
-This replaces the placeholder `lib/firebase_options.dart` with the real
-keys and registers the Android, iOS, macOS and Windows apps in your project.
-
-Then run `flutter run`. The first Windows build downloads the Firebase
-C++ SDK, so it takes a while.
+`flutterfire configure` rewrites `lib/firebase_options.dart`, so keep
+`android` in the platform list. The first Windows build downloads the
+Firebase C++ SDK, so it takes a while.
 
 ## 3. Use it
 
@@ -72,5 +75,8 @@ C++ SDK, so it takes a while.
 - The project is named "digital wardrobe". It works, but consider a separate
   project (for example `kasirlokal`) for real customers. Switching means
   running `flutterfire configure` again with the new project id.
+- The Android API key in `lib/firebase_options.dart` is shared with the
+  Digital Wardrobe Android app. If you restrict it in Google Cloud Console
+  (Credentials), add both apps' package names and SHA-1 fingerprints.
 - If the app shows a Firestore error asking for an index, open the link in
   the message once. Firebase creates the index.
